@@ -1,0 +1,66 @@
+#define STR_VIEW_IMPLEMENTATION
+#include "str_view.h"
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+
+static void test_str_view_from_cstr(void)
+{
+
+  /* NULL Input */
+  str_view view = str_view_from_cstr(NULL);
+
+  assert(view.str == NULL);
+  assert(view.length == 0);
+
+  /* Common Input */
+  const char *str = "Hello, World";
+  view = str_view_from_cstr(str);
+
+  assert(view.str == str);
+  assert(view.length == 12);
+  assert(view.length == strlen(str));
+
+  /* Empty Input */
+  view = str_view_from_cstr("");
+
+  assert(view.str != NULL);
+  assert(view.length == 0);
+}
+
+static void test_str_view_from_parts(void)
+{
+  /* NULL Input */
+  str_view view = str_view_from_parts(NULL, 15);
+
+  assert(view.str == NULL);
+  assert(view.length == 0);
+
+  /* Common Input */
+  const char *str = "Hello, World";
+  view = str_view_from_parts(str, 2);
+
+  assert(view.str == str);
+  assert(view.length == 2);
+
+  const char buffer[] = {'H', 'e', 'l', 'l', 'o'};
+  view = str_view_from_parts(buffer, sizeof(buffer));
+
+  assert(view.str == buffer);
+  assert(view.length == sizeof(buffer));
+  assert(view.length == 4 + 1); // include \0
+
+  /* Zero length */
+
+  view = str_view_from_parts(str, 0);
+
+  assert(view.str = str);
+  assert(view.length == 0);
+}
+
+int main(void)
+{
+  test_str_view_from_cstr();
+  test_str_view_from_parts();
+  return EXIT_SUCCESS;
+}
