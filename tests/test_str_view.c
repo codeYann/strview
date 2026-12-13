@@ -58,9 +58,24 @@ static void test_str_view_from_parts(void)
   assert(view.length == 0);
 }
 
+static void test_str_view_length(void)
+{
+  str_view view = str_view_from_cstr("Hello");
+  assert(str_view_length(view) == 5);
+
+  view = str_view_from_parts("Hello", 3);
+  assert(str_view_length(view) == 3);
+
+  view = str_view_from_cstr(NULL);
+  assert(str_view_length(view) == 0);
+
+  view = str_view_from_parts("World", 0);
+  assert(str_view_length(view) == 0);
+}
 int main(void)
 {
   test_str_view_from_cstr();
   test_str_view_from_parts();
+  test_str_view_length();
   return EXIT_SUCCESS;
 }
