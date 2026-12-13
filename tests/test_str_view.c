@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #define STR_VIEW_IMPLEMENTATION
 #include "str_view.h"
 #include <assert.h>
@@ -72,10 +73,22 @@ static void test_str_view_length(void)
   view = str_view_from_parts("World", 0);
   assert(str_view_length(view) == 0);
 }
+
+static void test_str_view_is_empty(void)
+{
+
+  str_view view = str_view_from_cstr(NULL);
+  assert(str_view_is_empty(view) == true);
+
+  view = str_view_from_cstr("Hello");
+  assert(str_view_is_empty(view) == false);
+}
+
 int main(void)
 {
   test_str_view_from_cstr();
   test_str_view_from_parts();
   test_str_view_length();
+  test_str_view_is_empty();
   return EXIT_SUCCESS;
 }
