@@ -84,11 +84,42 @@ static void test_str_view_is_empty(void)
   assert(str_view_is_empty(view) == false);
 }
 
+static void test_str_view_equal(void)
+{
+
+  str_view a, b;
+
+  a = str_view_from_cstr("AB");
+  b = str_view_from_cstr("B");
+  assert(str_view_equal(a, b) == false);
+
+  a = str_view_from_cstr(NULL);
+  b = str_view_from_parts("Mundo", 15);
+  assert(str_view_equal(a, b) == false);
+
+  a = str_view_from_cstr(NULL);
+  b = str_view_from_cstr(NULL);
+  assert(str_view_equal(a, b) == true);
+
+  a = str_view_from_cstr(NULL);
+  b = str_view_from_parts("OI", 0);
+  assert(str_view_equal(a, b) == true);
+
+  a = str_view_from_cstr("Hello");
+  b = str_view_from_cstr("Hello");
+  assert(str_view_equal(a, b) == true);
+
+  a = str_view_from_cstr("Hello");
+  b = str_view_from_cstr("hello");
+  assert(str_view_equal(a, b) == false);
+}
+
 int main(void)
 {
   test_str_view_from_cstr();
   test_str_view_from_parts();
   test_str_view_length();
   test_str_view_is_empty();
+  test_str_view_equal();
   return EXIT_SUCCESS;
 }
