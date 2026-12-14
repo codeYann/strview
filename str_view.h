@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdio.h>
 
 /* Public API */
 
@@ -16,6 +17,7 @@ str_view str_view_from_cstr(const char *str);
 str_view str_view_from_parts(const char *str, size_t length);
 size_t str_view_length(str_view sv);
 bool str_view_is_empty(str_view sv);
+bool str_view_equal(str_view a, str_view b);
 
 #endif // STR_VIEW_H
 
@@ -57,6 +59,20 @@ size_t str_view_length(str_view sv)
 bool str_view_is_empty(str_view sv)
 {
   return sv.length == 0;
+}
+
+bool str_view_equal(str_view a, str_view b)
+{
+  if (a.length != b.length)
+    return false;
+
+  if (a.length == 0)
+    return true;
+
+  if (!a.str || !b.str)
+    return false;
+
+  return memcmp(a.str, b.str, a.length) == 0;
 }
 
 #endif // STR_VIEW_IMPLEMENTATION
