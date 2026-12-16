@@ -55,7 +55,7 @@ static void test_str_view_from_parts(void)
 
   view = str_view_from_parts(str, 0);
 
-  assert(view.str = str);
+  assert(view.str == str);
   assert(view.length == 0);
 }
 
