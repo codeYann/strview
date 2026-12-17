@@ -1,6 +1,7 @@
 #ifndef STR_VIEW_H
 #define STR_VIEW_H
 
+#include <ctype.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -20,6 +21,7 @@ bool str_view_is_empty(str_view sv);
 bool str_view_equal(str_view a, str_view b);
 bool str_view_starts_with(str_view sv, const char *prefix);
 bool str_view_ends_with(str_view sv, const char *suffix);
+void str_view_trim_start(str_view *sv);
 
 #endif // STR_VIEW_H
 
@@ -114,6 +116,17 @@ bool str_view_ends_with(str_view sv, const char *suffix)
 
   return memcmp(sv.str + (sv.length - suffix_length), suffix, suffix_length) ==
          0;
+}
+
+void str_view_trim_start(str_view *sv)
+{
+  if (!sv || !sv->str || sv->length == 0)
+    return;
+
+  while (sv->length > 0 && isspace((unsigned char)*sv->str)) {
+    sv->str++;
+    sv->length--;
+  }
 }
 
 #endif // STR_VIEW_IMPLEMENTATION
