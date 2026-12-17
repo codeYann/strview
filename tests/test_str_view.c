@@ -163,6 +163,21 @@ void test_str_view_trim_start(void)
   assert(memcmp(view.str, "Hello", view.length) == 0);
 }
 
+void test_str_view_trim_end(void)
+{
+  str_view view = str_view_from_cstr(NULL);
+  str_view_trim_end(&view);
+
+  assert(view.length == 0);
+  assert(view.str == NULL);
+
+  view = str_view_from_cstr("Hello   ");
+  str_view_trim_end(&view);
+
+  assert(view.length == 5);
+  assert(memcmp(view.str, "Hello", view.length) == 0);
+}
+
 int main(void)
 {
   test_str_view_from_cstr();
@@ -173,5 +188,6 @@ int main(void)
   test_str_view_starts_with();
   test_str_view_ends_with();
   test_str_view_trim_start();
+  test_str_view_trim_end();
   return EXIT_SUCCESS;
 }
