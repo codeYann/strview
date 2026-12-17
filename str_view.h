@@ -1,10 +1,8 @@
 #ifndef STR_VIEW_H
 #define STR_VIEW_H
 
-#include <ctype.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdio.h>
 
 /* Public API */
 
@@ -33,6 +31,7 @@ void str_view_chop_right(str_view *sv, size_t n);
 
 /* Implementation */
 
+#include <ctype.h>
 #include <string.h>
 
 str_view str_view_from_cstr(const char *str)
