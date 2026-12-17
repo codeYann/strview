@@ -142,7 +142,7 @@ static void test_str_view_ends_with(void)
   assert(str_view_ends_with(view, "rld") == true);
 }
 
-void test_str_view_trim_start(void)
+static void test_str_view_trim_start(void)
 {
   str_view view = str_view_from_cstr(NULL);
   str_view_trim_start(&view);
@@ -163,7 +163,7 @@ void test_str_view_trim_start(void)
   assert(memcmp(view.str, "Hello", view.length) == 0);
 }
 
-void test_str_view_trim_end(void)
+static void test_str_view_trim_end(void)
 {
   str_view view = str_view_from_cstr(NULL);
   str_view_trim_end(&view);
@@ -178,6 +178,16 @@ void test_str_view_trim_end(void)
   assert(memcmp(view.str, "Hello", view.length) == 0);
 }
 
+static void test_str_view_trim(void)
+{
+
+  str_view view = str_view_from_cstr("   HI   ");
+  str_view_trim(&view);
+
+  assert(view.length == 2);
+  assert(memcmp(view.str, "HI", view.length) == 0);
+}
+
 int main(void)
 {
   test_str_view_from_cstr();
@@ -189,5 +199,6 @@ int main(void)
   test_str_view_ends_with();
   test_str_view_trim_start();
   test_str_view_trim_end();
+  test_str_view_trim();
   return EXIT_SUCCESS;
 }

@@ -23,6 +23,7 @@ bool str_view_starts_with(str_view sv, const char *prefix);
 bool str_view_ends_with(str_view sv, const char *suffix);
 void str_view_trim_start(str_view *sv);
 void str_view_trim_end(str_view *sv);
+void str_view_trim(str_view *sv);
 
 #endif // STR_VIEW_H
 
@@ -137,6 +138,12 @@ void str_view_trim_end(str_view *sv)
 
   while (sv->length > 0 && isspace((unsigned char)sv->str[sv->length - 1]))
     sv->length--;
+}
+
+void str_view_trim(str_view *sv)
+{
+  str_view_trim_start(sv);
+  str_view_trim_end(sv);
 }
 
 #endif // STR_VIEW_IMPLEMENTATION
