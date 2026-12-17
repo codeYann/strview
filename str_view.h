@@ -24,6 +24,7 @@ bool str_view_ends_with(str_view sv, const char *suffix);
 void str_view_trim_start(str_view *sv);
 void str_view_trim_end(str_view *sv);
 void str_view_trim(str_view *sv);
+void str_view_chop_left(str_view *sv, size_t n);
 
 #endif // STR_VIEW_H
 
@@ -146,4 +147,14 @@ void str_view_trim(str_view *sv)
   str_view_trim_end(sv);
 }
 
+void str_view_chop_left(str_view *sv, size_t n)
+{
+  if (!sv || !sv->str || sv->length == 0 || n == 0)
+    return;
+
+  n = n > sv->length ? sv->length : n;
+
+  sv->length -= n;
+  sv->str += n;
+}
 #endif // STR_VIEW_IMPLEMENTATION
