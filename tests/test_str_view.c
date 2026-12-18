@@ -116,30 +116,46 @@ static void test_str_view_equal(void)
 
 static void test_str_view_starts_with(void)
 {
-  str_view view = str_view_from_cstr("Hello");
-  assert(str_view_starts_with(view, NULL) == false);
-  assert(str_view_starts_with(view, "Hello World") == false);
-  assert(str_view_starts_with(view, "") == true);
+  str_view sv;
+  str_view prefix;
 
-  view = str_view_from_cstr(NULL);
-  assert(str_view_starts_with(view, "Salve") == false);
+  sv = str_view_from_cstr("Hello");
+  prefix = str_view_from_cstr(NULL);
+  assert(str_view_starts_with(sv, prefix) == true); // 0 length prefix
 
-  view = str_view_from_cstr("World");
-  assert(str_view_starts_with(view, "Wor") == true);
+  sv = (str_view){NULL, 10};
+  prefix = (str_view){NULL, 15};
+  assert(str_view_starts_with(sv, prefix) == false);
+
+  sv = str_view_from_cstr("Hello");
+  prefix = str_view_from_cstr("Hello W");
+  assert(str_view_starts_with(sv, prefix) == false);
+
+  sv = str_view_from_cstr("Hello");
+  prefix = str_view_from_cstr("He");
+  assert(str_view_starts_with(sv, prefix) == true);
 }
 
 static void test_str_view_ends_with(void)
 {
-  str_view view = str_view_from_cstr("Hello");
-  assert(str_view_ends_with(view, NULL) == false);
-  assert(str_view_ends_with(view, "Hello World") == false);
-  assert(str_view_ends_with(view, "") == true);
+  str_view sv;
+  str_view suffix;
 
-  view = str_view_from_cstr(NULL);
-  assert(str_view_ends_with(view, "Salve") == false);
+  sv = str_view_from_cstr("Hello");
+  suffix = str_view_from_cstr(NULL);
+  assert(str_view_ends_with(sv, suffix) == true); // 0 length suffix
 
-  view = str_view_from_cstr("World");
-  assert(str_view_ends_with(view, "rld") == true);
+  sv = (str_view){NULL, 10};
+  suffix = (str_view){NULL, 15};
+  assert(str_view_ends_with(sv, suffix) == false);
+
+  sv = str_view_from_cstr("Hello");
+  suffix = str_view_from_cstr("Hello W");
+  assert(str_view_ends_with(sv, suffix) == false);
+
+  sv = str_view_from_cstr("Hello");
+  suffix = str_view_from_cstr("llo");
+  assert(str_view_ends_with(sv, suffix) == true);
 }
 
 static void test_str_view_trim_start(void)

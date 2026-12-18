@@ -17,8 +17,8 @@ str_view str_view_from_parts(const char *str, size_t length);
 size_t str_view_length(str_view sv);
 bool str_view_is_empty(str_view sv);
 bool str_view_equal(str_view a, str_view b);
-bool str_view_starts_with(str_view sv, const char *prefix);
-bool str_view_ends_with(str_view sv, const char *suffix);
+bool str_view_starts_with(str_view sv, str_view prefix);
+bool str_view_ends_with(str_view sv, str_view suffix);
 void str_view_trim_start(str_view *sv);
 void str_view_trim_end(str_view *sv);
 void str_view_trim(str_view *sv);
@@ -82,43 +82,33 @@ bool str_view_equal(str_view a, str_view b)
   return memcmp(a.str, b.str, a.length) == 0;
 }
 
-bool str_view_starts_with(str_view sv, const char *prefix)
+bool str_view_starts_with(str_view sv, str_view prefix)
 {
-  if (!prefix)
-    return false;
-
-  size_t prefix_length = strlen(prefix);
-
-  if (prefix_length > sv.length)
-    return false;
-
-  if (prefix_length == 0)
+  if (prefix.length == 0)
     return true;
 
-  if (!sv.str)
+  if (!sv.str || !prefix.str)
     return false;
 
-  return memcmp(sv.str, prefix, prefix_length) == 0;
+  if (prefix.length > sv.length)
+    return false;
+
+  return memcmp(sv.str, prefix.str, prefix.length) == 0;
 }
 
-bool str_view_ends_with(str_view sv, const char *suffix)
+bool str_view_ends_with(str_view sv, str_view suffix)
 {
-  if (!suffix)
-    return false;
-
-  size_t suffix_length = strlen(suffix);
-
-  if (suffix_length > sv.length)
-    return false;
-
-  if (suffix_length == 0)
+  if (suffix.length == 0)
     return true;
 
-  if (!sv.str)
+  if (!sv.str || !suffix.str)
     return false;
 
-  return memcmp(sv.str + (sv.length - suffix_length), suffix, suffix_length) ==
-         0;
+  if (suffix.length > sv.length)
+    return false;
+
+  return memcmp(sv.str + (sv.length - suffix.length), suffix.str,
+                suffix.length) == 0;
 }
 
 void str_view_trim_start(str_view *sv)
